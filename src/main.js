@@ -1,16 +1,18 @@
 import { MainMenu } from './ui/MainMenu.js';
 import { HowToPlay } from './ui/HowToPlay.js';
 import { SettingsModal } from './ui/SettingsModal.js';
+import { LevelSelection } from './ui/LevelSelection.js';
+import { SaveManager } from './systems/SaveManager.js';
 
 class CryoPlanimeterApp {
   constructor() {
     this.root = document.getElementById('app');
     this.currentScreen = 'menu';
-    this.soundEnabled = true;
-    this.musicEnabled = false;
+    this.progress = SaveManager.load();
 
     this.screens = {
       menu: new MainMenu(this),
+      levels: new LevelSelection(this),
       howto: new HowToPlay(this),
       settings: new SettingsModal(this),
     };
@@ -18,28 +20,40 @@ class CryoPlanimeterApp {
     this.navigate('menu');
   }
 
+  getProgress() {
+    this.progress = SaveManager.load();
+    return this.progress;
+  }
+
   isSoundEnabled() {
-    return this.soundEnabled;
+    return this.progress.soundEnabled;
   }
 
   setSoundEnabled(val) {
-    this.soundEnabled = Boolean(val);
+    this.progress.soundEnabled = Boolean(val);
+    SaveManager.save(this.progress);
   }
 
   isMusicEnabled() {
-    return this.musicEnabled;
+    return this.progress.musicEnabled;
   }
 
   setMusicEnabled(val) {
-    this.musicEnabled = Boolean(val);
+    this.progress.musicEnabled = Boolean(val);
+    SaveManager.save(this.progress);
   }
 
   resetProgress() {
-    localStorage.removeItem('cryo_planimeter_save');
+    this.progress = SaveManager.reset();
   }
 
   startNextUnlockedLevel() {
-    this.navigate('levels');
+    const prog = this.getProgress();
+    this.startLevel(prog.highestUnlocked || 1);
+  }
+
+  startLevel(levelId) {
+    this.navigate('game', { levelId });
   }
 
   navigate(screenName, params = {}) {
