@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CRYO PLANIMETER — Automated Test Suite</title>
+  <style>
+    body { font-family: Consolas, monospace; background: #050d1a; color: #f0f9ff; padding: 24px; }
+    .pass { color: #4ade80; }
+    .fail { color: #f87171; }
+  </style>
+</head>
+<body>
+  <h1>CRYO PLANIMETER — Test Results</h1>
+  <ul id="results"></ul>
+  <script type="module">
+    import { runTerritoryTests } from './territory.test.js';
+    import { runScoringTests } from './scoring.test.js';
+    import { runProgressionTests } from './progression.test.js';
+
+    const all = [
+      ...runTerritoryTests(),
+      ...runScoringTests(),
+      ...runProgressionTests(),
+    ];
+
+    const ul = document.getElementById('results');
+    all.forEach((t) => {
+      const li = document.createElement('li');
+      li.className = t.pass ? 'pass' : 'fail';
+      li.textContent = `${t.pass ? 'PASS' : 'FAIL'}: ${t.name} (${t.detail})`;
+      ul.appendChild(li);
+    });
+  </script>
+</body>
+</html>
