@@ -1,0 +1,11 @@
+{
+  "name": "cryo-planimeter",
+  "version": "1.0.0",
+  "description": "2D Grid-Based Territory Capture Puzzle set in a Cryogenic Science Laboratory",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["puzzle", "2d-game", "canvas", "html5", "cryo-planimeter"],
+  "license": "MIT"
+}
