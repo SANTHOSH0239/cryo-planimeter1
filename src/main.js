@@ -2,19 +2,25 @@ import { MainMenu } from './ui/MainMenu.js';
 import { HowToPlay } from './ui/HowToPlay.js';
 import { SettingsModal } from './ui/SettingsModal.js';
 import { LevelSelection } from './ui/LevelSelection.js';
+import { GameHUD } from './ui/GameHUD.js';
 import { SaveManager } from './systems/SaveManager.js';
+import { AudioManager } from './systems/AudioManager.js';
 
 class CryoPlanimeterApp {
   constructor() {
     this.root = document.getElementById('app');
     this.currentScreen = 'menu';
     this.progress = SaveManager.load();
+    this.audio = new AudioManager();
+    this.audio.setSoundEnabled(this.progress.soundEnabled);
+    this.audio.setMusicEnabled(this.progress.musicEnabled);
 
     this.screens = {
       menu: new MainMenu(this),
       levels: new LevelSelection(this),
       howto: new HowToPlay(this),
       settings: new SettingsModal(this),
+      game: new GameHUD(this),
     };
 
     this.navigate('menu');
